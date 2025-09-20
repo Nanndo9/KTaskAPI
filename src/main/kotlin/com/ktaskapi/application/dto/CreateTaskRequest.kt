@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Size
 
 data class CreateTaskRequest(
     @field:NotBlank(message = "O título não pode estar em branco.")
-    @field:Size(min = 3, max = 100, message = "O título deve ter entre 3 e 100 caracteres.")
+    @field:Size(min = 3, max = 100, message = "O título deve ter entre 3 e 100 caractere.")
     val title: String,
     val description: String?
 )
