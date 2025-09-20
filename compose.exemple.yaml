@@ -1,0 +1,30 @@
+# ===================================================================
+# =         EXEMPLO DE CONFIGURAÇÃO DOCKER COMPOSE          =
+# ===================================================================
+#
+# INSTRUÇÕES:
+# 1. Copie este arquivo e renomeie a cópia para "compose.yaml".
+# 2. No arquivo "compose.yaml", preencha os valores sensíveis abaixo (principalmente a senha).
+# 3. Certifique-se de que "compose.yaml" está no seu arquivo .gitignore para não enviar segredos para o repositório.
+#
+
+services:
+  postgres:
+    image: 'postgres:16-alpine'
+    container_name: ktask-postgres
+    restart: always
+
+    environment:
+      # --- PREENCHA OS VALORES ABAIXO NO SEU compose.yaml ---
+      - 'POSTGRES_DB=ktask_db'
+      - 'POSTGRES_USER=ktask_user'
+      - 'POSTGRES_PASSWORD=' # <-- COLOQUE A SENHA AQUI no seu compose.yaml
+
+    ports:
+      - '5432:5432'
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
